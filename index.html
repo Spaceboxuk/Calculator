@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spacebox — Storage Size Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Spacebox Storage</h1>
+      <p class="tagline">Find the right unit size in under a minute.</p>
+    </div>
+  </header>
+
+    <main class="container">
+      <section class="intro card">
+        <h2>Interactive Size & Suitability Calculator</h2>
+        <p>
+          Select what you plan to store. We’ll estimate the space required and recommend a unit size
+          (based on an average usable height of 8&nbsp;ft).
+        </p>
+      </section>
+
+      <section class="grid">
+        <aside class="card filters">
+          <div class="filter-row">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect">
+              <option value="all">All items</option>
+              <option value="home">Home & Furniture</option>
+              <option value="office">Office & Business</option>
+              <option value="tools">Tools & Trades</option>
+              <option value="misc">Boxes & Misc</option>
+            </select>
+          </div>
+
+          <div class="filter-row search-row">
+            <label for="searchInput">Search items</label>
+            <input id="searchInput" type="search" placeholder="e.g. sofa, archive box" />
+          </div>
+
+          <div class="quick-add">
+            <button class="btn btn-secondary" data-quick="boxes10">+10 Boxes (medium)</button>
+            <button class="btn btn-secondary" data-quick="archive10">+10 Archive boxes</button>
+            <button class="btn btn-secondary" data-quick="suitcase2">+2 Suitcases</button>
+          </div>
+
+          <div class="helper">
+            <details>
+              <summary>How we estimate</summary>
+              <p>Each item has a typical volume (cubic feet). Total volume ÷ 8&nbsp;ft ≈ square feet needed.</p>
+            </details>
+          </div>
+        </aside>
+
+        <section class="card items">
+          <div class="items-header">
+            <h3>Pick your items</h3>
+            <button id="clearAll" class="btn btn-link danger">Clear all</button>
+          </div>
+          <div id="itemsList" class="items-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card summary">
+          <h3>Your estimate</h3>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-label">Total volume</div>
+              <div class="stat-value"><span id="totalCft">0</span> ft³</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Estimated floor area</div>
+              <div class="stat-value"><span id="estSqft">0</span> ft²</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Recommended unit</div>
+              <div class="stat-value"><span id="recUnit">—</span></div>
+            </div>
+          </div>
+
+          <div class="bar-wrap">
+            <div class="bar" aria-label="Utilisation">
+              <div id="barFill" class="bar-fill"></div>
+            </div>
+            <div class="bar-legend">
+              <span id="utilisation">0%</span> used
+            </div>
+          </div>
+
+          <div id="altSuggestion" class="alt-suggestion" hidden></div>
+
+          <div class="cta">
+            <a id="bookNow" class="btn btn-primary" href="https://www.spaceboxstorage.co.uk/" target="_blank" rel="noopener">
+              Book this unit
+            </a>
+            <a class="btn btn-ghost" href="https://www.spaceboxstorage.co.uk/contact-us/" target="_blank" rel="noopener">
+              Ask us on WhatsApp
+            </a>
+          </div>
+
+          <div class="note">
+            <p><strong>Tip:</strong> If you plan to access items regularly, choose the next size up for easier aisle space.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> Spacebox Storage — Birmingham</small>
+      </div>
+    </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
